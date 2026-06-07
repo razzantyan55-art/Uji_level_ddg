@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smartstore - Pusat Belanja Pintar & Modern</title>
+    <a href="profilPage.html"></a>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans min-h-screen text-gray-800">
+
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-4">
+                
+                <div class="flex items-center gap-2 flex-shrink-0 cursor-pointer" onclick="window.location.reload();">
+                    <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-md shadow-blue-500/30">S</div>
+                    <span class="font-extrabold text-xl text-gray-950 tracking-tight">Smart<span class="text-blue-600">store</span></span>
+                </div>
+
+                <div class="flex-1 max-w-md mx-4 hidden sm:block">
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400 text-sm">🔍</span>
+                        <input type="text" id="search-input" 
+                            class="w-full bg-gray-100 border border-transparent rounded-xl pl-9 pr-4 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
+                            placeholder="Cari produk favoritmu di sini...">
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 flex-shrink-0">
+                    <a href="Cart.html" class="relative p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all">
+                        <span class="text-xl">🛒</span>
+                    </a>
+
+                    <div id="user-profile">
+                        <a href="login.html" class="bg-blue-600 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md shadow-blue-500/20 hover:bg-blue-700 active:scale-95 transition-all">
+                            LOGIN
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div class="bg-gradient-to-br from-blue-600 to-indigo-800 rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden shadow-xl">
+            <div class="absolute w-64 h-64 bg-white/10 rounded-full -top-10 -right-10 blur-2xl"></div>
+            <div class="absolute w-80 h-80 bg-indigo-500/20 rounded-full -bottom-20 -left-20 blur-3xl"></div>
+
+            <div class="relative z-10 max-w-lg">
+                <span class="bg-white/20 text-white text-[10px] font-extrabold tracking-widest uppercase px-3 py-1 rounded-full border border-white/10">Spesial Juni 2026</span>
+                <h1 class="text-3xl sm:text-5xl font-black tracking-tight mt-4 leading-tight">
+                    Diskon Gila <br><span class="text-yellow-300">Hingga 50%</span>
+                </h1>
+                <p class="text-blue-100/80 text-xs sm:text-sm mt-3 leading-relaxed">
+                    Dapatkan koleksi fashion pria, wanita, elektronik premium, dan aksesoris terbaik dengan harga spesial khusus hari ini.
+                </p>
+                <a href="#produk" class="inline-block bg-white text-blue-700 font-bold text-xs px-6 py-3 rounded-xl shadow-md hover:bg-blue-50 active:scale-95 transition-all mt-6">
+                    Mulai Belanja Now →
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-bold text-gray-900 tracking-tight">Jelajahi Kategori</h2>
+            <button onclick="filterKategori('all')" class="text-xs text-blue-600 font-semibold hover:underline">Lihat Semua</button>
+        </div>
+        
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+            <button onclick="filterKategori('mens')" class="flex flex-col items-center text-center bg-white border border-gray-200 p-3 rounded-xl hover:border-blue-500 hover:shadow-md hover:scale-105 transition-all group">
+                <span class="text-xl bg-blue-50 p-2 rounded-xl group-hover:bg-blue-100 transition-all">👔</span>
+                <h3 class="text-[11px] font-bold text-gray-800 mt-2">Men's</h3>
+            </button>
+            
+            <button onclick="filterKategori('womens')" class="flex flex-col items-center text-center bg-white border border-gray-200 p-3 rounded-xl hover:border-blue-500 hover:shadow-md hover:scale-105 transition-all group">
+                <span class="text-xl bg-pink-50 p-2 rounded-xl group-hover:bg-pink-100 transition-all">👗</span>
+                <h3 class="text-[11px] font-bold text-gray-800 mt-2">Women's</h3>
+            </button>
+            
+            <button onclick="filterKategori('electronics')" class="flex flex-col items-center text-center bg-white border border-gray-200 p-3 rounded-xl hover:border-blue-500 hover:shadow-md hover:scale-105 transition-all group">
+                <span class="text-xl bg-yellow-50 p-2 rounded-xl group-hover:bg-yellow-100 transition-all">💻</span>
+                <h3 class="text-[11px] font-bold text-gray-800 mt-2">Electronics</h3>
+            </button>
+            
+            <button onclick="filterKategori('jewelry')" class="flex flex-col items-center text-center bg-white border border-gray-200 p-3 rounded-xl hover:border-blue-500 hover:shadow-md hover:scale-105 transition-all group">
+                <span class="text-xl bg-purple-50 p-2 rounded-xl group-hover:bg-purple-100 transition-all">💎</span>
+                <h3 class="text-[11px] font-bold text-gray-800 mt-2">Jewelry</h3>
+            </button>
+
+            <button onclick="filterKategori('sepatu')" class="flex flex-col items-center text-center bg-white border border-gray-200 p-3 rounded-xl hover:border-blue-500 hover:shadow-md hover:scale-105 transition-all group">
+                <span class="text-xl bg-orange-50 p-2 rounded-xl group-hover:bg-orange-100 transition-all">👟</span>
+                <h3 class="text-[11px] font-bold text-gray-800 mt-2">Sepatu</h3>
+            </button>
+            
+            <button onclick="filterKategori('makanan')" class="flex flex-col items-center text-center bg-white border border-gray-200 p-3 rounded-xl hover:border-blue-500 hover:shadow-md hover:scale-105 transition-all group">
+                <span class="text-xl bg-red-50 p-2 rounded-xl group-hover:bg-red-100 transition-all">🍔</span>
+                <h3 class="text-[11px] font-bold text-gray-800 mt-2">Makanan</h3>
+            </button>
+            
+            <button onclick="filterKategori('minuman')" class="flex flex-col items-center text-center bg-white border border-gray-200 p-3 rounded-xl hover:border-blue-500 hover:shadow-md hover:scale-105 transition-all group">
+                <span class="text-xl bg-green-50 p-2 rounded-xl group-hover:bg-green-100 transition-all">🥤</span>
+                <h3 class="text-[11px] font-bold text-gray-800 mt-2">Minuman</h3>
+            </button>
+            
+            <button onclick="filterKategori('furniture')" class="flex flex-col items-center text-center bg-white border border-gray-200 p-3 rounded-xl hover:border-blue-500 hover:shadow-md hover:scale-105 transition-all group">
+                <span class="text-xl bg-amber-50 p-2 rounded-xl group-hover:bg-amber-100 transition-all">🪑</span>
+                <h3 class="text-[11px] font-bold text-gray-800 mt-2">Furniture</h3>
+            </button>
+        </div>
+    </section>
+
+    <main id="produk" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-10">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h2 class="text-lg font-bold text-gray-900 tracking-tight">Rekomendasi Produk</h2>
+                <p class="text-xs text-gray-400 mt-0.5">Produk pilihan terbaik dari FakeStore API untukmu</p>
+            </div>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div class="col-span-full text-center py-20 text-gray-400 text-sm tracking-wide">
+                <div class="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+                Sedang memuat katalog produk...
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-6 mt-20 text-center">
+        <p class="text-xs text-gray-400 tracking-wider">
+            © 2026 Smartstore. All rights reserved. Built with Tailwind CSS.
+        </p>
+    </footer>
+
+    <script src="../../src_/project.js" defer></script>
+    <script>
+    function profilePage() {
+        window.location.href = 'profile.html';
+    }
+    window.profilePage = profilePage;
+</script>
+</body>
+</html>

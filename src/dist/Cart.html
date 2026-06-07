@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Keranjang Belanja - Smartstore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-6">
+
+    <div class="max-w-xl mx-auto bg-white border rounded-2xl p-6 shadow-xl">
+        <h1 class="text-xl font-bold border-b pb-4">🛒 Keranjang Belanja Anda</h1>
+        
+        <div id="cart-items" class="space-y-4 my-6">
+            </div>
+        
+        <div class="border-t pt-4 flex justify-between items-center">
+            <span class="font-bold">Total Pembayaran:</span>
+            <span id="total-pembayaran" class="font-bold text-blue-600 text-lg">Rp 0</span>
+        </div>
+        
+        <button onclick="alert('Checkout sukses!'); localStorage.removeItem('keranjangBelanja'); window.location.href='toko.html';" class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl mt-6 hover:bg-blue-700 transition-all">Bayar Sekarang</button>
+        
+        <a href="toko.html" class="block text-center text-xs text-gray-400 mt-4 hover:underline">Kembali Memilih Barang</a>
+    </div>
+
+    <script src="../../src_/project.js"></script>
+
+</body>
+</html>

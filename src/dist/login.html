@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Back - Smartstore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans min-h-screen flex items-center justify-center p-0 sm:p-4">
+
+    <div class="w-full max-w-6xl bg-white shadow-2xl rounded-none sm:rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[100vh] sm:min-h-[80vh]">
+        
+        <div class="hidden md:flex flex-col justify-between p-12 bg-gray-50 relative">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-md shadow-blue-500/30">S</div>
+                <span class="font-extrabold text-xl text-gray-800 tracking-tight">Smart<span class="text-blue-600">store</span></span>
+            </div>
+
+            <div class="my-auto max-w-md">
+                <h1 class="text-4xl font-extrabold text-gray-950 leading-tight">
+                    Belanja Modern, <br>
+                    <span class="text-blue-600">Cepat & Praktis</span>
+                </h1>
+                <p class="text-gray-500 mt-4 text-sm leading-relaxed">
+                    Platform e-commerce pintar yang memudahkan pencarian produk pilihan, pengelolaan keranjang belanja, hingga transaksi instan Anda.
+                </p>
+
+                <div class="relative flex justify-center mt-8">
+                    <div class="w-72 h-72 bg-blue-600/10 rounded-[40%_60%_70%_30%_/_40%_50%_60%_50%] absolute animate-pulse blur-xl"></div>
+                    <div class="w-64 h-64 bg-gradient-to-tr from-blue-500 to-indigo-600 rounded-[50%_50%_30%_70%_/_50%_60%_40%_60%] flex items-center justify-center text-8xl shadow-lg relative z-10">
+                        🛒
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 border-t pt-6 border-gray-200">
+                <div class="text-center">
+                    <span class="text-xl">🛡️</span>
+                    <h4 class="text-xs font-bold text-gray-800 mt-1">Aman & Terpercaya</h4>
+                    <p class="text-[10px] text-gray-400 mt-0.5">Transaksi terlindungi</p>
+                </div>
+                <div class="text-center">
+                    <span class="text-xl">⚡</span>
+                    <h4 class="text-xs font-bold text-gray-800 mt-1">Proses Cepat</h4>
+                    <p class="text-[10px] text-gray-400 mt-0.5">Checkout lebih efisien</p>
+                </div>
+                <div class="text-center">
+                    <span class="text-xl">📊</span>
+                    <h4 class="text-xs font-bold text-gray-800 mt-1">Laporan Lengkap</h4>
+                    <p class="text-[10px] text-gray-400 mt-0.5">Riwayat realtime</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-blue-600 to-blue-800 flex flex-col justify-center items-center p-6 sm:p-12 relative text-white">
+            
+            <div class="w-full max-w-md bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-8 shadow-2xl">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-wide">Welcome Back!</h2>
+                    <p class="text-xs text-blue-200/80 mt-1">Silakan login untuk melanjutkan</p>
+                </div>
+
+                <form id="login-form" class="space-y-5">
+                    
+                    <div>
+                        <label class="block text-xs font-medium text-blue-100 mb-1.5 tracking-wide">Username</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-blue-200/60 text-sm">👤</span>
+                            <input type="text" id="username" required
+                                class="w-full bg-white/10 border border-white/20 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-blue-200/50 focus:outline-none focus:ring-2 focus:ring-white/40 focus:bg-white/20 transition-all"
+                                placeholder="Rajan123">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-blue-100 mb-1.5 tracking-wide">Password</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-blue-200/60 text-sm">🔒</span>
+                            <input type="password" id="password" required
+                                class="w-full bg-white/10 border border-white/20 rounded-xl pl-10 pr-10 py-3 text-sm text-white placeholder-blue-200/50 focus:outline-none focus:ring-2 focus:ring-white/40 focus:bg-white/20 transition-all"
+                                placeholder="101010">
+                            <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 flex items-center pr-3 text-blue-200/60 hover:text-white transition-all text-xs">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-xs pt-1">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" class="w-3.5 h-3.5 rounded accent-blue-600 cursor-pointer">
+                            <span class="text-blue-100/90">Ingat saya</span>
+                        </label>
+                        <a href="#" class="text-blue-200 hover:text-white hover:underline transition-all">Lupa password?</a>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full bg-white text-blue-700 font-bold py-3.5 rounded-xl shadow-lg hover:bg-blue-50 active:scale-[0.98] transition-all text-sm mt-2">
+                        LOGIN
+                    </button>
+                </form>
+            </div>
+
+            <p class="absolute bottom-6 text-[10px] text-blue-200/50 tracking-wider">
+                © 2026 Smartstore. All rights reserved.
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        // Fungsi interaktif untuk intip/sembunyikan password
+        function togglePassword() {
+            const pwdInput = document.getElementById('password');
+            if(pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+            } else {
+                pwdInput.type = 'password';
+            }
+        }
+    </script>
+    <script src="../../src_/login.js"></script>
+</body>
+</html>
